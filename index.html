@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BrandCraft</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>BrandCraft GenAI Branding System</h1>
+
+        <form action="/generate" method="POST">
+            
+            <label>Business Type</label>
+            <select name="business_type">
+                <option value="restaurant">Restaurant</option>
+                <option value="clothing">Clothing Brand</option>
+                <option value="tech">Tech Startup</option>
+                <option value="beauty">Beauty Brand</option>
+            </select>
+
+            <label>Target Audience</label>
+            <select name="target_audience">
+                <option value="students">Students</option>
+                <option value="professionals">Working Professionals</option>
+                <option value="kids">Kids</option>
+                <option value="women">Women</option>
+            </select>
+
+            <label>Brand Tone</label>
+            <select name="brand_tone">
+                <option value="professional">Professional</option>
+                <option value="playful">Playful</option>
+                <option value="elegant">Elegant</option>
+            </select>
+
+            <button type="submit" class="btn">Generate Branding</button>
+        </form>
+
+        {% if result %}
+        <div class="result-box">
+            <h3>Generated Brand Idea:</h3>
+            <p>{{ result }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
